@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>🎶 All I Want for Christmas Is You 🌈</title>
+  <style>
+    body {
+      font-family: Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #f9f9f9, #d8f3ff);
+      text-align: center;
+      padding: 2em;
+      color: #333;
+    }
+    
+    h1 {
+      font-size: 2em;
+      color: #2a7de1;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 2em;
+      border-radius: 20px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    }
+
+    .song-text {
+      font-size: 1.4em;
+      margin: 1em 0 0.5em;
+      background: #e0f7fa;
+      padding: 1em;
+      border-radius: 10px;
+    }
+
+    .feedback {
+      font-size: 1.2em;
+      margin-top: 1em;
+      background: #e0f7fa;
+      padding: 1em;
+      border-radius: 10px;
+      height: 27px; 
+      overflow: hidden;
+    }
+
+    .artist {
+      font-size: 1.1em;
+      color: #555;
+      margin-bottom: 1em;
+    }
+
+    button {
+      padding: 0.7em 1.2em;
+      font-size: 1em;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      margin: 0.5em;
+    }
+
+    .check-btn {
+      background-color: #4caf50;
+      color: white;
+    }
+
+    .next-btn {
+      background-color: #2196f3;
+      color: white;
+    }
+
+    .back-btn {
+      background-color: #ff9800;
+      color: white;
+    }
+
+    .radio-group {
+      margin-bottom: 1em;
+      font-size: 1.1em;
+    }
+
+    select {
+      font-size: 1em;
+      padding: 0.4em;
+      border-radius: 6px;
+      margin-top: 1em;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎶 All I Want for Christmas Is You 🌈</h1>
+    <h3 class="artist">Mariah Carey</h3>
+    <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=RmUWWVZw28E">Video</a>
+    <br>
+    
+    <div class="radio-group">
+      <label><input type="radio" name="direction" value="en-de" checked> 🇬🇧 Englisch → Deutsch</label>
+      <label><input type="radio" name="direction" value="de-en"> 🇩🇪 Deutsch → Englisch</label>
+    </div>
+
+    <div class="radio-group">
+      <label for="modeSelect">Modus wählen:</label>
+      <select id="modeSelect" onchange="changeMode()">
+        <option value="word">🎵 Einzelne Wörter</option>
+        <option value="line">📜 Zeilenweise</option>
+      </select>
+    </div>
+
+    <div class="song-text" id="songText">Lade Inhalt...</div>
+    <div class="feedback" id="feedbackArea"></div>
+    
+    <div>
+      <button class="back-btn" onclick="prevWord()">⬅️ Zurück</button>
+      <button class="check-btn" onclick="checkTranslation()">Übersetzung anzeigen</button>
+      <button class="next-btn" onclick="nextWord()">Nächster 🎵</button>
+    </div>
+  </div>
+
+  <script>
+    const array1 = [
+      { "en": "cause", "de": "Grund" },
+      { "en": "if", "de": "wenn" },
+      { "en": "and", "de": "und" },
+      { "en": "better", "de": "besser" },
+      { "en": "but", "de": "aber" },
+      { "en": "could", "de": "konnte" },
+      { "en": "eh", "de": "eh" },
+      { "en": "forever", "de": "für immer" },
+      { "en": "found", "de": "gefunden" },
+      { "en": "got", "de": "bekommen" },
+      { "en": "i", "de": "ich" },
+      { "en": "in", "de": "in" },
+      { "en": "it", "de": "es" },
+      { "en": "last", "de": "dauern" },
+      { "en": "life", "de": "Leben" },
+      { "en": "lost", "de": "verloren" },
+      { "en": "never", "de": "nie" },
+      { "en": "pretended", "de": "vorgestellt" },
+      { "en": "was", "de": "war" },
+      { "en": "we", "de": "wir" },
+      { "en": "wonderland", "de": "Wunderland" },
+      { "en": "worse", "de": "schlechter" },
+      { "en": "you", "de": "du" }
+    ];
+
+const array2 = [
+  { "en": "I don′t want a lot for Christmas", "de": "Ich will nicht viel zu Weihnachten" },
+  { "en": "There is just one thing I need", "de": "Es gibt nur eine Sache, die ich brauche" },
+  { "en": "I don't care about the presents", "de": "Ich kümmere mich nicht um die Geschenke" },
+  { "en": "Underneath the Christmas tree", "de": "Unter dem Weihnachtsbaum" },
+  { "en": "I just want you for my own", "de": "Ich will dich nur für mich allein" },
+  { "en": "More than you could ever know", "de": "Mehr, als du je wissen könntest" },
+  { "en": "Make my wish come true", "de": "Lass meinen Wunsch wahr werden" },
+  { "en": "All I want for Christmas is you", "de": "Alles, was ich zu Weihnachten will, bist du" },
+  { "en": "You, yeah, yeah", "de": "Du, ja, ja" },
+  { "en": "There is just one thing I need", "de": "Es gibt nur eine Sache, die ich brauche" },
+  { "en": "Don't care about the presents", "de": "Ich kümmere mich nicht um die Geschenke" },
+  { "en": "I don't need to hang my stocking", "de": "Ich muss meinen Strumpf nicht aufhängen" },
+  { "en": "There upon the fireplace", "de": "Dort am Kamin" },
+  { "en": "Santa Claus won′t make me happy", "de": "Der Weihnachtsmann wird mich nicht glücklich machen" },
+  { "en": "With a toy on Christmas Day", "de": "Mit einem Spielzeug am Weihnachtstag" },
+  { "en": "I just want you for my own", "de": "Ich will dich nur für mich allein" },
+  { "en": "More than you could ever know", "de": "Mehr, als du je wissen könntest" },
+  { "en": "All I want for Christmas is you", "de": "Alles, was ich zu Weihnachten will, bist du" },
+  { "en": "You, baby", "de": "Du, Baby" },
+  { "en": "Oh, I won′t ask for much this Christmas", "de": "Oh, ich werde mir dieses Weihnachten nicht viel wünschen" },
+  { "en": "I won't even wish for snow", "de": "Ich werde mir nicht einmal Schnee wünschen" },
+  { "en": "I′m just gonna keep on waiting", "de": "Ich werde einfach weiter warten" },
+  { "en": "Underneath the mistletoe", "de": "Unter dem Mistelzweig" },
+  { "en": "I won't make a list and send it", "de": "Ich werde keine Liste schreiben und sie abschicken" },
+  { "en": "To the North Pole for Saint Nick", "de": "Zum Nordpol für den heiligen Nikolaus" },
+  { "en": "I won′t even stay awake to", "de": "Ich werde nicht einmal wach bleiben" },
+  { "en": "Hear those magic reindeer click", "de": "Um diese magischen Rentiere klicken zu hören" },
+  { "en": "'Cause I just want you here tonight", "de": "Denn ich will dich nur heute Abend hier" },
+  { "en": "Holding on to me so tight", "de": "Mich so fest haltend" },
+  { "en": "What more can I do?", "de": "Was kann ich noch tun?" },
+  { "en": "Oh, baby, all I want for Christmas is you", "de": "Oh, Baby, alles, was ich zu Weihnachten will, bist du" },
+  { "en": "Oh, all the lights are shining", "de": "Oh, alle Lichter leuchten" },
+  { "en": "So brightly everywhere", "de": "So hell überall" },
+  { "en": "And the sound of children′s", "de": "Und der Klang von Kindern" },
+  { "en": "Laughter fills the air", "de": "Lachen erfüllt die Luft" },
+  { "en": "And everyone is singing", "de": "Und jeder singt" },
+  { "en": "I hear those sleigh bells ringing", "de": "Ich höre die Schlitten glocken klingen" },
+  { "en": "Santa, won't you bring me the one I really need?", "de": "Weihnachtsmann, bringst du mir nicht den, den ich wirklich brauche?" },
+  { "en": "Won't you please bring my baby to me?", "de": "Bringst du mir bitte mein Baby?" },
+  { "en": "Oh, I don′t want a lot for Christmas", "de": "Oh, ich will nicht viel zu Weihnachten" },
+  { "en": "This is all I′m asking for", "de": "Das ist alles, worum ich bitte" },
+  { "en": "I just wanna see my baby", "de": "Ich will nur mein Baby sehen" },
+  { "en": "Standing right outside my door", "de": "Direkt vor meiner Tür stehen" },
+  { "en": "Oh, I just want you for my own", "de": "Oh, ich will dich nur für mich allein" },
+  { "en": "All I want for Christmas is you, baby", "de": "Alles, was ich zu Weihnachten will, bist du, Baby" }
+];
+
+    let currentMode = "word";
+    let currentWordIndex = 0;
+    let currentLineIndex = 0;
+
+    function getDirection() {
+      return document.querySelector('input[name="direction"]:checked').value;
+    }
+
+    function changeMode() {
+      currentMode = document.getElementById("modeSelect").value;
+      resetUI();
+    }
+
+    function resetUI() {
+      document.getElementById("feedbackArea").innerText = "";
+      if (currentMode === "word") {
+        currentWordIndex = 0;
+        const word = array1[currentWordIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? word.en : word.de;
+      } else {
+        currentLineIndex = 0;
+        const line = array2[currentLineIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? line.en : line.de;
+      }
+    }
+
+    function nextWord() {
+      if (currentMode === "word") {
+        currentWordIndex = (currentWordIndex + 1) % array1.length;
+        const word = array1[currentWordIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? word.en : word.de;
+      } else {
+        currentLineIndex = (currentLineIndex + 1) % array2.length;
+        const line = array2[currentLineIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? line.en : line.de;
+      }
+      document.getElementById("feedbackArea").innerText = "";
+    }
+
+    function prevWord() {
+      if (currentMode === "word") {
+        currentWordIndex = (currentWordIndex - 1 + array1.length) % array1.length;
+        const word = array1[currentWordIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? word.en : word.de;
+      } else {
+        currentLineIndex = (currentLineIndex - 1 + array2.length) % array2.length;
+        const line = array2[currentLineIndex];
+        document.getElementById("songText").innerText =
+          getDirection() === "en-de" ? line.en : line.de;
+      }
+      document.getElementById("feedbackArea").innerText = "";
+    }
+
+    function checkTranslation() {
+      const direction = getDirection();
+      if (currentMode === "word") {
+        const word = array1[currentWordIndex];
+        document.getElementById("feedbackArea").innerText =
+          direction === "en-de" ? word.de : word.en;
+      } else {
+        const line = array2[currentLineIndex];
+        document.getElementById("feedbackArea").innerText =
+          direction === "en-de" ? line.de : line.en;
+      }
+    }
+
+    // Initialisieren
+    resetUI();
+  </script>
+</body>
+</html>
